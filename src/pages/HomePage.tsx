@@ -908,26 +908,52 @@ function SoftwareDetailModal({
   onClose: () => void;
   onCopyUrl: (url: string) => void;
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const source = classifySource(item);
   const downloadDomain = extractDomain(item.downloadUrl);
   const homeDomain = item.homepage ? extractDomain(item.homepage) : "";
   const same = !item.homepage || item.homepage === item.downloadUrl;
   const primaryLabel = same && !isDirectDownload(item.downloadUrl) ? "前往官方页面" : "前往官方下载";
 
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+
+    // Fallback for browsers without declarative `closedby="any"` support (e.g. Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const onBackdropClick = (event: MouseEvent) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) dialog.close();
+      };
+      dialog.addEventListener("click", onBackdropClick);
+      return () => dialog.removeEventListener("click", onBackdropClick);
+    }
+  }, []);
+
   return (
-    <div
+    <dialog
+      ref={dialogRef}
       className="entry-modal"
-      role="dialog"
-      aria-modal="true"
       aria-labelledby="detail-modal-title"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+      onClose={onClose}
+      {...({ closedby: "any" } as Record<string, string>)}
     >
       <div className="entry-modal-panel">
         <div className="entry-modal-top">
           <p className="kicker">SOFTWARE ENTRY · 条目核验</p>
-          <button type="button" className="icon-close-btn" onClick={onClose} aria-label="关闭弹窗">
+          <button
+            type="button"
+            className="icon-close-btn"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="关闭弹窗"
+          >
             ×
           </button>
         </div>
@@ -1001,7 +1027,7 @@ function SoftwareDetailModal({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 
