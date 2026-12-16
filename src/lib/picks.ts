@@ -1,6 +1,6 @@
 import { isDirectDownload, type PublicSoftware } from "../../shared/catalog";
 
-const PICKS_KEY = ["soft", "picks"].join("-");
+export const PICKS_KEY = "soft-picks";
 
 export type SourceKind = "direct" | "repo" | "official";
 
@@ -10,21 +10,22 @@ export function readPicks(): string[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((id): id is string => typeof id === "string");
+    return [...new Set(parsed.filter((id): id is string => typeof id === "string"))];
   } catch {
     return [];
   }
 }
 
-export function writePicks(ids: string[]): void {
+export function writePicks(ids: string[]): boolean {
   try {
     if (ids.length === 0) {
       localStorage.removeItem(PICKS_KEY);
     } else {
       localStorage.setItem(PICKS_KEY, JSON.stringify(ids));
     }
+    return true;
   } catch {
-    // ignore storage quota errors
+    return false;
   }
 }
 

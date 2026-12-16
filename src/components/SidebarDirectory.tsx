@@ -1,22 +1,7 @@
 import { useState } from "react";
 import type { PublicCategory } from "../../shared/catalog";
 
-export const CATEGORY_EMOJIS: Record<string, string> = {
-  system: "⚙️",
-  security: "🛡️",
-  browser: "🌐",
-  media: "🎬",
-  chat: "💬",
-  office: "📝",
-  dev: "💻",
-  archive: "🗜️",
-  tools: "🔧",
-  nav: "🧭",
-};
-
-export function getCategoryEmoji(slug: string): string {
-  return CATEGORY_EMOJIS[slug] ?? "📁";
-}
+import { CategoryIcon } from "./CategoryIcon";
 
 export function SidebarDirectory({
   categories,
@@ -28,7 +13,6 @@ export function SidebarDirectory({
   isFilteredCategory,
   collapsed,
   mobileOpen,
-  emojis = CATEGORY_EMOJIS,
   onToggleCollapse,
   onCloseMobile,
   onSelectAll,
@@ -44,7 +28,6 @@ export function SidebarDirectory({
   isFilteredCategory: boolean;
   collapsed: boolean;
   mobileOpen: boolean;
-  emojis?: Record<string, string>;
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
   onSelectAll: () => void;
@@ -123,12 +106,12 @@ export function SidebarDirectory({
                 onSelectAll();
                 onCloseMobile();
               }}
-              onMouseEnter={(e) => showTip(e, `📦 全部软件 · ${totalCount} 款`)}
+              onMouseEnter={(e) => showTip(e, `全部软件 · ${totalCount} 款`)}
               onMouseLeave={hideTip}
               aria-label={`全部软件（${totalCount} 款）`}
             >
-              <span className="rail-emoji" aria-hidden="true">
-                📦
+              <span className="rail-icon" aria-hidden="true">
+                <CategoryIcon slug="all" />
               </span>
               <span className="rail-label">全部软件</span>
               <span className="rail-count">{String(totalCount).padStart(2, "0")}</span>
@@ -141,12 +124,12 @@ export function SidebarDirectory({
                 onSelectPicks();
                 onCloseMobile();
               }}
-              onMouseEnter={(e) => showTip(e, `📌 我的装机单 · ${pickedCount} 款`)}
+              onMouseEnter={(e) => showTip(e, `我的装机单 · ${pickedCount} 款`)}
               onMouseLeave={hideTip}
               aria-label={`我的装机单（${pickedCount} 款）`}
             >
-              <span className="rail-emoji" aria-hidden="true">
-                📌
+              <span className="rail-icon" aria-hidden="true">
+                <CategoryIcon slug="picks" />
               </span>
               <span className="rail-label">我的装机单</span>
               <span className={pickedCount > 0 ? "rail-count is-highlighted" : "rail-count"}>
@@ -163,7 +146,6 @@ export function SidebarDirectory({
             {categories.map((cat) => {
               const count = categoryCounts.get(cat.id) ?? 0;
               const active = !isPickedView && activeSlug === cat.slug;
-              const emoji = emojis[cat.slug] ?? "📁";
               return (
                 <button
                   key={cat.id}
@@ -174,12 +156,12 @@ export function SidebarDirectory({
                     onSelectCategory(cat.slug);
                     onCloseMobile();
                   }}
-                  onMouseEnter={(e) => showTip(e, `${emoji} ${cat.name} · ${count} 款`)}
+                  onMouseEnter={(e) => showTip(e, `${cat.name} · ${count} 款`)}
                   onMouseLeave={hideTip}
                   aria-label={`${cat.name}（${count} 款）`}
                 >
-                  <span className="rail-emoji" aria-hidden="true">
-                    {emoji}
+                  <span className="rail-icon" aria-hidden="true">
+                    <CategoryIcon slug={cat.slug} />
                   </span>
                   <span className="rail-label">{cat.name}</span>
                   <span className="rail-count">

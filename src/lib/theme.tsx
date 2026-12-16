@@ -43,7 +43,15 @@ function applyTheme(resolved: ResolvedTheme, choice: ThemeChoice): void {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [choice, setChoice] = useState<ThemeChoice>(() => readChoice());
-  const [theme, setTheme] = useState<ResolvedTheme>(() => resolveTheme(readChoice()));
+  const [theme, setTheme] = useState<ResolvedTheme>(() => resolveTheme(choice));
+
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (!event.key || event.key === STORAGE_KEY) setChoice(readChoice());
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
 
   useEffect(() => {
     const resolved = resolveTheme(choice);

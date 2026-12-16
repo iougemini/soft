@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isDirectDownload, type PublicCatalog, type PublicCategory, type PublicSoftware } from "../../shared/catalog";
 import { Footer } from "../components/Footer";
 import { Header, type HeaderNavItem } from "../components/Header";
 import { Icon } from "../components/Icon";
-import { getCategoryEmoji, SidebarDirectory } from "../components/SidebarDirectory";
+import { SidebarDirectory } from "../components/SidebarDirectory";
+import { CategoryIcon } from "../components/CategoryIcon";
+import { ManualIllustration } from "../components/ManualIllustration";
 import { SoftwareCard } from "../components/SoftwareCard";
 import { loadPublicCatalog } from "../lib/api";
-import { classifySource, extractDomain, readPicks, writePicks, type SourceKind } from "../lib/picks";
+import { classifySource, extractDomain, PICKS_KEY, readPicks, writePicks, type SourceKind } from "../lib/picks";
 
 type SourceFilter = "all" | SourceKind;
 
@@ -23,12 +25,14 @@ const PICK_OPTIONS: Array<{ value: "all" | "picked"; label: string }> = [
 ];
 
 export function HomePage() {
-  const initial = new URLSearchParams(window.location.search);
+  const [initial] = useState(() => new URLSearchParams(window.location.search));
   const [catalog, setCatalog] = useState<PublicCatalog | null>(null);
   const [error, setError] = useState("");
   const [query, setQuery] = useState(initial.get("q") ?? "");
   const [category, setCategory] = useState(initial.get("c") ?? "");
-  const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
+  const [sourceFilter, setSourceFilter] = useState<SourceFilter>(() =>
+    SOURCE_OPTIONS.find(opt => opt.value === initial.get("source"))?.value ?? "all",
+  );
   const [pickFilter, setPickFilter] = useState<"all" | "picked">(
     initial.get("list") === "picked" ? "picked" : "all",
   );
@@ -44,9 +48,25 @@ export function HomePage() {
   const [scrollSlug, setScrollSlug] = useState("");
   const [inspecting, setInspecting] = useState<PublicSoftware | null>(null);
   const [toast, setToast] = useState("");
+  const inspect = useCallback((item: PublicSoftware) => {
+    setToast("");
+    setInspecting(item);
+  }, []);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!mobileRailOpen) return;
+    const media = window.matchMedia("(max-width: 1024px)");
+    const close = () => setMobileRailOpen(false);
+    media.addEventListener("change", close);
+    document.querySelector<HTMLElement>(".rail-mobile-close")?.focus();
+    return () => {
+      media.removeEventListener("change", close);
+      document.querySelector<HTMLElement>(".rail-drawer-trigger")?.focus({ preventScroll: true });
+    };
+  }, [mobileRailOpen]);
 
   function toggleSidebar() {
     setSidebarCollapsed((current) => {
@@ -86,25 +106,21 @@ export function HomePage() {
     if (category) params.set("c", category);
     if (query) params.set("q", query);
     if (pickFilter === "picked") params.set("list", "picked");
+    if (sourceFilter !== "all") params.set("source", sourceFilter);
     const search = params.toString();
     const next = search ? `/?${search}` : "/";
     const current = `${window.location.pathname}${window.location.search}`;
     if (window.location.pathname === "/" && current !== next) {
       window.history.replaceState({}, "", next);
     }
-  }, [category, query, pickFilter]);
+  }, [category, query, pickFilter, sourceFilter]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (inspecting) {
-          setInspecting(null);
-          return;
-        }
-        if (mobileRailOpen) {
-          setMobileRailOpen(false);
-          return;
-        }
+      if (inspecting || event.isComposing) return;
+      if (mobileRailOpen) {
+        if (event.key === "Escape") setMobileRailOpen(false);
+        return;
       }
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = (event.target as HTMLElement | null)?.tagName;
@@ -135,38 +151,53 @@ export function HomePage() {
     return picks.filter((id) => ids.has(id)).length;
   }, [catalog, picks]);
 
-  function togglePick(id: string) {
-    const item = catalog?.software.find((entry) => entry.id === id);
-    setPicks((current) => {
-      const exists = current.includes(id);
-      const next = exists ? current.filter((entry) => entry !== id) : [...current, id];
-      writePicks(next);
-      if (item) {
-        setToast(exists ? `已从装机单移除「${item.name}」` : `已加入装机单 · ${item.name}`);
-      }
-      return next;
-    });
-  }
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (!event.key || event.key === PICKS_KEY) setPicks(readPicks());
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  const togglePick = useCallback((id: string) => {
+    const exists = picks.includes(id);
+    const next = exists ? picks.filter(entry => entry !== id) : [...picks, id];
+    setPicks(next);
+    const name = catalog?.software.find(entry => entry.id === id)?.name;
+    if (!writePicks(next)) setToast("无法保存到浏览器，改动仅在当前页面有效");
+    else setToast((exists ? "已移除 · " : "已加入装机单 · ") + name);
+  }, [catalog, picks]);
 
   function clearAllPicks() {
+    if (!window.confirm("清空本机装机单里的全部软件？")) return;
     setPicks([]);
-    writePicks([]);
-    if (pickFilter === "picked") setPickFilter("all");
-    setToast("已清空本地装机单记录");
+    setPickFilter("all");
+    setToast(writePicks([]) ? "已清空本地装机单" : "无法清除浏览器中的记录");
+  }
+
+  function openList(scope: "all" | "picked", keyword = "") {
+    setQuery(keyword);
+    setSourceFilter("all");
+    setCategory("");
+    setPickFilter(scope);
+    scrollToId("catalog");
   }
 
   function focusSearch() {
     const input = searchRef.current;
     if (!input) return;
-    input.scrollIntoView({ behavior: "smooth", block: "center" });
-    window.setTimeout(() => input.focus(), 120);
+    input.focus({ preventScroll: true });
+    input.scrollIntoView({ block: "center" });
   }
 
   function scrollToId(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
   }
 
   function selectCategoryAndScroll(slug: string) {
+    setQuery("");
+    setSourceFilter("all");
+    setPickFilter("all");
     setCategory(slug);
     scrollToId("catalog");
   }
@@ -175,7 +206,7 @@ export function HomePage() {
     if (!catalog || catalog.software.length === 0) return;
     const pool = catalog.software;
     const chosen = pool[Math.floor(Math.random() * pool.length)];
-    if (chosen) setInspecting(chosen);
+    if (chosen) inspect(chosen);
   }
 
   async function copyPickManifest() {
@@ -270,7 +301,7 @@ export function HomePage() {
       const target = document.getElementById(`group-${slug}`);
       if (target) {
         setScrollSlug(slug);
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ block: "start" });
         return;
       }
     }
@@ -282,7 +313,7 @@ export function HomePage() {
           const target = document.getElementById(`group-${slug}`);
           if (target) {
             setScrollSlug(slug);
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            target.scrollIntoView({ block: "start" });
           } else {
             scrollToId("catalog");
           }
@@ -306,7 +337,7 @@ export function HomePage() {
       active: pickFilter === "all" && !category,
       onClick: () => {
         setPickFilter("all");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0 });
       },
     },
     {
@@ -319,10 +350,7 @@ export function HomePage() {
       id: "catalog",
       label: "软件名录",
       href: "#catalog",
-      onClick: () => {
-        setPickFilter("all");
-        scrollToId("catalog");
-      },
+      onClick: () => openList("all"),
     },
     {
       id: "picks",
@@ -330,11 +358,7 @@ export function HomePage() {
       href: "#catalog",
       badge: validPickCount,
       active: pickFilter === "picked",
-      onClick: () => {
-        setPickFilter((cur) => (cur === "picked" ? "all" : "picked"));
-        setCategory("");
-        scrollToId("catalog");
-      },
+      onClick: () => openList("picked"),
     },
     {
       id: "admin",
@@ -377,21 +401,12 @@ export function HomePage() {
         mobileOpen={mobileRailOpen}
         onToggleCollapse={toggleSidebar}
         onCloseMobile={() => setMobileRailOpen(false)}
-        onSelectAll={() => {
-          setCategory("");
-          setPickFilter("all");
-          setScrollSlug("");
-          scrollToId("catalog");
-        }}
-        onSelectPicks={() => {
-          setPickFilter((cur) => (cur === "picked" ? "all" : "picked"));
-          setCategory("");
-          scrollToId("catalog");
-        }}
+        onSelectAll={() => openList("all")}
+        onSelectPicks={() => openList("picked")}
         onSelectCategory={handleSidebarCategory}
       />
 
-      <div className="page-shell workspace-main">
+      <div className="page-shell workspace-main" inert={mobileRailOpen}>
         <Header
           navItems={navItems}
           onQuickSearch={focusSearch}
@@ -399,94 +414,37 @@ export function HomePage() {
         />
 
         <main id="content">
-        {/* 首屏主视觉：左栏编辑部排版 + 右栏建构主义纸墨印章装置 */}
         <section className="hero-section" aria-label="站点导览">
           <div className="container hero-grid">
             <div className="hero-copy-col">
-              <p className="kicker">WINDOWS ESSENTIALS · 新机开荒与纯净重装名录</p>
-              <h1 className="hero-display">
-                <span>新装系统，</span>
-                <span className="hero-accent">先装这些。</span>
-              </h1>
-              <p className="hero-en">OFFICIAL SOURCES × ZERO BUNDLED INSTALLERS</p>
-              <p className="hero-lead">
-                为刚装好的 Windows 准备一份干净、克制的常用软件目录。按真实使用场景归类，每一枚按钮都优先直达软件官网或开源发布页，避开搜索广告与捆绑下载器。
-              </p>
+              <p className="manual-label">Windows 装机手册</p>
+              <h1 className="hero-display">新装系统，<br /><span>先装这些。</span></h1>
+              <p className="hero-lead">按用途挑选常用软件，直达官网或开源发布页。</p>
+              <form className="manual-search" role="search" aria-label="搜索全部软件" onSubmit={event => {
+                event.preventDefault();
+                const keyword = new FormData(event.currentTarget).get("keyword");
+                openList("all", String(keyword ?? "").trim());
+              }}>
+                <input type="search" name="keyword" placeholder="搜索软件、用途或域名" aria-label="搜索全部软件" enterKeyHint="search" />
+                <button className="btn btn-primary">搜索</button>
+              </form>
               <div className="hero-actions">
-                <a
-                  href="#catalog"
-                  className="btn btn-primary"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    scrollToId("catalog");
-                  }}
-                >
-                  <span>浏览软件名录</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={openRandomSoftware}
-                  disabled={!catalog || catalog.software.length === 0}
-                >
-                  <span>随机抽选一款</span>
-                  <span aria-hidden="true">↗</span>
-                </button>
+                <button type="button" onClick={() => openList("all")}>浏览全部软件 →</button>
+                <button type="button" onClick={openRandomSoftware} disabled={!catalog?.software.length}>随机看一款 ↗</button>
               </div>
             </div>
-
-            <div className="hero-art" aria-hidden="true">
-              <div className="art-grid" />
-              <div className="art-orbit art-orbit-outer" />
-              <div className="art-orbit art-orbit-inner" />
-              <div className="art-disc" />
-              <div className="art-word art-word-a">W</div>
-              <div className="art-word art-word-b">S</div>
-              <div className="art-glyph">装</div>
-              <span className="art-tag art-tag-tl">
-                Nº 001 — {catalog ? String(catalog.software.length).padStart(3, "0") : "060"}
-              </span>
-              <span className="art-tag art-tag-br">WIN 10 / 11 · X64</span>
-              <div className="hero-stamp-card">
-                <span className="stamp-dot" />
-                <div>
-                  <strong>
-                    {catalog ? `${catalog.software.length} 款精选 · ${catalog.categories.length} 大场景` : "正在载入目录…"}
-                  </strong>
-                  <span>{updatedDate} · 100% HTTPS 官方链接</span>
-                </div>
-              </div>
-            </div>
+            <figure className="hero-art">
+              <ManualIllustration />
+              <figcaption>{catalog ? `收录 ${catalog.software.length} 款软件 · ${catalog.categories.length} 个分类 · ${updatedDate}` : error ? "目录加载失败" : "正在读取目录…"}</figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* 瑞士 1px 细线准则栅格（致敬 nm.fs.kg hairline-grid） */}
-        <section className="principles-band" aria-label="收录准则">
-          <div className="container">
-            <div className="hairline-grid grid-3">
-              <div className="hairline-cell">
-                <span className="cell-index">01 · OFFICIAL ONLY</span>
-                <h3>只指官方与开源源头</h3>
-                <p>
-                  拒绝第三方下载站包装壳与推广渠道包。所有条目均标注真实官方域名与安装包性质，点开前心中有数。
-                </p>
-              </div>
-              <div className="hairline-cell">
-                <span className="cell-index">02 · SCENARIO FIRST</span>
-                <h3>按装机先后顺序编排</h3>
-                <p>
-                  从系统运行库、安全卸载、浏览器扩展，到影音、输入法、办公与开发工具，顺着装机动线一次配齐。
-                </p>
-              </div>
-              <div className="hairline-cell">
-                <span className="cell-index">03 · LOCAL CHECKLIST</span>
-                <h3>勾选属于你的装机单</h3>
-                <p>
-                  点击软件右上角「+」即可暂存到本机浏览器装机单，支持一键筛选查看或复制整份官方下载链接清单。
-                </p>
-              </div>
-            </div>
+        <section className="principles-band" aria-label="装机单使用说明">
+          <div className="container guide-line">
+            <span><CategoryIcon slug="browser" /> 查看下载域名与来源</span>
+            <span><CategoryIcon slug="picks" /> 点「+」加入本地装机单</span>
+            <button type="button" onClick={() => openList("picked")}>查看装机单（{validPickCount}） →</button>
           </div>
         </section>
 
@@ -495,13 +453,12 @@ export function HomePage() {
           <div className="container">
             <div className="section-header">
               <div>
-                <p className="kicker">CATEGORY MATRIX · 场景导览</p>
                 <h2 id="topics-heading" className="section-title">
-                  按用途挑选工具箱
+                  按用途浏览
                 </h2>
               </div>
               <p className="section-lead">
-                点击任意场景直接定位至对应分类名录；再次点击同一分类即可恢复全览。
+                选择分类查看软件，再次选择可返回全部。
               </p>
             </div>
 
@@ -509,21 +466,17 @@ export function HomePage() {
               {catalog?.categories.map((cat, idx) => {
                 const count = categoryCounts.get(cat.id) ?? 0;
                 const active = category === cat.slug;
-                const emoji = getCategoryEmoji(cat.slug);
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     className={active ? "topic-card is-active" : "topic-card"}
-                    data-watermark={emoji}
                     aria-pressed={active}
                     onClick={() => selectCategoryAndScroll(active ? "" : cat.slug)}
                   >
                     <div className="topic-card-top">
                       <span className="topic-badge">
-                        <span className="topic-emoji" aria-hidden="true">
-                          {emoji}
-                        </span>
+                        <CategoryIcon slug={cat.slug} />
                         <span className="topic-serial">{String(idx + 1).padStart(2, "0")}</span>
                       </span>
                       <span className="topic-count">{count} 款</span>
@@ -585,7 +538,8 @@ export function HomePage() {
                     type="search"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="搜索软件名称、用途说明或官方域名…（按 / 聚焦）"
+                    placeholder="搜索名称、用途或域名"
+                    enterKeyHint="search"
                     autoComplete="off"
                   />
                   {query ? (
@@ -615,44 +569,38 @@ export function HomePage() {
                         ? { ...opt, label: `我的装机单 (${validPickCount})` }
                         : opt,
                     )}
-                    onChange={setPickFilter}
+                    onChange={openList}
                   />
                 </div>
               </div>
 
               <div className="toolbar-row-chips">
-                <div className="chip-scroll" role="tablist" aria-label="按分类筛选">
+                <div className="chip-scroll" role="group" aria-label="按分类筛选">
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={!category}
+                    aria-pressed={!category}
                     className={!category ? "chip is-active" : "chip"}
                     onClick={() => setCategory("")}
                   >
-                    <span className="chip-emoji" aria-hidden="true">
-                      📦
-                    </span>
+                    <CategoryIcon slug="all" />
                     <span>全部</span>
                   </button>
                   {catalog?.categories.map((cat) => (
                     <button
                       key={cat.id}
                       type="button"
-                      role="tab"
-                      aria-selected={category === cat.slug}
+                      aria-pressed={category === cat.slug}
                       className={category === cat.slug ? "chip is-active" : "chip"}
                       onClick={() => setCategory(category === cat.slug ? "" : cat.slug)}
                     >
-                      <span className="chip-emoji" aria-hidden="true">
-                        {getCategoryEmoji(cat.slug)}
-                      </span>
+                      <CategoryIcon slug={cat.slug} />
                       <span>{cat.name}</span>
                     </button>
                   ))}
                 </div>
 
                 <div className="result-summary">
-                  <span className="result-count">
+                  <span className="result-count" role="status">
                     {catalog ? `共 ${totalVisible} 款软件` : "正在读取…"}
                   </span>
                   {hasAnyFilter ? (
@@ -729,7 +677,7 @@ export function HomePage() {
                     <div className="group-header">
                       <div className="group-header-main">
                         <span className="group-seal" aria-hidden="true">
-                          {getCategoryEmoji(group.category.slug)}
+                          <CategoryIcon slug={group.category.slug} />
                         </span>
                         <div>
                           <h3 id={`cat-${group.category.slug}`}>{group.category.name}</h3>
@@ -756,7 +704,7 @@ export function HomePage() {
                             }
                             picked={pickSet.has(item.id)}
                             onTogglePick={togglePick}
-                            onInspect={setInspecting}
+                            onInspect={inspect}
                           />
                         ))}
                       </div>
@@ -772,16 +720,13 @@ export function HomePage() {
         <Footer
           savedCount={validPickCount}
           onClearSaved={clearAllPicks}
-          onViewSaved={() => {
-            setPickFilter("picked");
-            setCategory("");
-            scrollToId("catalog");
-          }}
+          onViewSaved={() => openList("picked")}
         />
       </div>
 
       {inspecting ? (
         <SoftwareDetailModal
+          feedback={toast}
           item={inspecting}
           categoryName={inspectingCategory}
           picked={pickSet.has(inspecting.id)}
@@ -799,7 +744,7 @@ export function HomePage() {
       ) : null}
 
       <div className={toast ? "toast is-visible" : "toast"} role="status" aria-live="polite">
-        {toast}
+        {!inspecting && toast}
       </div>
 
       {showBackToTop ? (
@@ -835,65 +780,19 @@ function CustomSelect<T extends string>({
   options: Array<{ value: T; label: string }>;
   onChange: (next: T) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDocClick = (event: MouseEvent) => {
-      if (!wrapRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDocClick);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDocClick);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  const activeLabel = options.find((opt) => opt.value === value)?.label ?? options[0]?.label ?? "";
-
   return (
-    <div ref={wrapRef} className={open ? "fs-select is-open" : "fs-select"}>
-      <button
-        type="button"
-        className="fs-select-btn"
-        aria-label={label}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((cur) => !cur)}
-      >
-        <span>{activeLabel}</span>
-        <span className="fs-select-caret" aria-hidden="true" />
-      </button>
-      {open ? (
-        <ul className="fs-select-menu" role="listbox" aria-label={label}>
-          {options.map((opt) => (
-            <li key={opt.value} role="option" aria-selected={opt.value === value}>
-              <button
-                type="button"
-                className={opt.value === value ? "fs-select-opt is-selected" : "fs-select-opt"}
-                onClick={() => {
-                  onChange(opt.value);
-                  setOpen(false);
-                }}
-              >
-                {opt.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+    <label className="fs-select">
+      <span className="sr-only">{label}</span>
+      <select className="fs-select-btn" value={value} onChange={event => onChange(event.target.value as T)}>
+        {options.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+      </select>
+      <span className="fs-select-caret" aria-hidden="true" />
+    </label>
   );
 }
 
 function SoftwareDetailModal({
+  feedback,
   item,
   categoryName,
   picked,
@@ -901,6 +800,7 @@ function SoftwareDetailModal({
   onClose,
   onCopyUrl,
 }: {
+  feedback: string;
   item: PublicSoftware;
   categoryName?: string;
   picked: boolean;
@@ -1026,6 +926,7 @@ function SoftwareDetailModal({
             {picked ? "✓ 已在装机单" : "+ 加入装机单"}
           </button>
         </div>
+        <p role="status" className="modal-feedback">{feedback}</p>
       </div>
     </dialog>
   );
@@ -1033,7 +934,7 @@ function SoftwareDetailModal({
 
 function matchesKeyword(item: PublicSoftware, category: PublicCategory, keyword: string): boolean {
   if (!keyword) return true;
-  const domain = extractDomain(item.homepage || item.downloadUrl);
+  const domain = `${extractDomain(item.homepage || "")} ${extractDomain(item.downloadUrl)}`;
   return `${item.name} ${item.slug} ${item.description} ${category.name} ${domain}`
     .toLowerCase()
     .includes(keyword);
