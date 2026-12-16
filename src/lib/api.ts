@@ -10,15 +10,27 @@ export type AdminPayload = {
 };
 
 export function getToken(): string | null {
-  return sessionStorage.getItem(TOKEN_KEY);
+  try {
+    return sessionStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function setToken(token: string): void {
-  sessionStorage.setItem(TOKEN_KEY, token);
+  try {
+    sessionStorage.setItem(TOKEN_KEY, token);
+  } catch {
+    throw new Error("浏览器不允许保存登录状态，请允许本站使用会话存储后重试");
+  }
 }
 
 export function clearToken(): void {
-  sessionStorage.removeItem(TOKEN_KEY);
+  try {
+    sessionStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // 浏览器禁用会话存储时仍允许退出管理页面。
+  }
 }
 
 export class ApiError extends Error {

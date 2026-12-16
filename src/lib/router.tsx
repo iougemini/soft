@@ -33,6 +33,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
       window.history.pushState({}, "", next);
     }
+    if (!url.hash) window.scrollTo({ top: 0, behavior: "instant" });
     setPath(url.pathname.replace(/\/+$/, "") || "/");
   };
 

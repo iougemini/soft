@@ -315,8 +315,8 @@ export function AdminPage() {
   const visibleSoftware = useMemo(() => {
     if (!catalog) return [];
     const keyword = filter.trim().toLowerCase();
-    return [...catalog.software]
-      .sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, "zh-CN"))
+    return catalog.software
+      .toSorted((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, "zh-CN"))
       .filter((item) => {
         if (!keyword) return true;
         return `${item.name} ${item.slug} ${item.description}`.toLowerCase().includes(keyword);
@@ -438,8 +438,8 @@ export function AdminPage() {
                 </button>
               </div>
               <div className="admin-list">
-                {[...catalog.categories]
-                  .sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, "zh-CN"))
+                {catalog.categories
+                  .toSorted((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, "zh-CN"))
                   .map((category) => (
                     <article key={category.id} className={category.enabled ? "admin-row" : "admin-row off"}>
                       <div>
@@ -746,22 +746,41 @@ function Modal({
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
-    if (!dialog || dialog.open) return;
-    dialog.showModal();
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const onBackdropClick = (event: MouseEvent) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) dialog.close();
+      };
+      dialog.addEventListener("click", onBackdropClick);
+      return () => dialog.removeEventListener("click", onBackdropClick);
+    }
   }, []);
   return (
     <dialog
       ref={ref}
       className="modal"
       aria-labelledby="modal-title"
-      onClick={(event) => {
-        if (event.target === ref.current) onClose();
-      }}
+      onClose={onClose}
+      {...({ closedby: "any" } as Record<string, string>)}
     >
       <div className="modal-card">
         <div className="modal-head">
           <h2 id="modal-title">{title}</h2>
-          <button type="button" className="icon-close-btn" onClick={onClose} aria-label="关闭">
+          <button
+            type="button"
+            className="icon-close-btn"
+            onClick={() => ref.current?.close()}
+            aria-label="关闭"
+          >
             ×
           </button>
         </div>

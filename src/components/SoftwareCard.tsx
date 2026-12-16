@@ -1,8 +1,9 @@
-import { isDirectDownload, type PublicSoftware } from "../../shared/catalog";
+import { memo } from "react";
+import type { PublicSoftware } from "../../shared/catalog";
 import { classifySource, extractDomain } from "../lib/picks";
 import { Icon } from "./Icon";
 
-export function SoftwareCard({
+export const SoftwareCard = memo(function SoftwareCard({
   item,
   index,
   categoryName,
@@ -18,9 +19,9 @@ export function SoftwareCard({
   onInspect?: (item: PublicSoftware) => void;
 }) {
   const same = !item.homepage || item.homepage === item.downloadUrl;
-  const primaryLabel = same && !isDirectDownload(item.downloadUrl) ? "前往获取" : "官方下载";
   const source = classifySource(item);
-  const domain = extractDomain(item.homepage || item.downloadUrl);
+  const primaryLabel = source.kind === "direct" ? "下载安装包" : source.kind === "repo" ? "发布页" : same ? "访问官网" : "下载页";
+  const domain = extractDomain(item.downloadUrl);
   const serial = String(index + 1).padStart(2, "0");
 
   return (
@@ -45,12 +46,14 @@ export function SoftwareCard({
                 item.name
               )}
             </h3>
-            <p className="soft-card-domain">{domain || item.slug}</p>
+            <div className="soft-card-source">
+              <span className={`source-badge source-${source.kind}`}>{source.label}</span>
+              <span className="soft-card-domain" title={domain}>{domain || item.slug}</span>
+            </div>
           </div>
         </div>
 
         <div className="soft-card-badges">
-          <span className={`source-badge source-${source.kind}`}>{source.label}</span>
           {onTogglePick ? (
             <button
               type="button"
@@ -111,4 +114,4 @@ export function SoftwareCard({
       </div>
     </article>
   );
-}
+});

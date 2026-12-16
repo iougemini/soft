@@ -62,7 +62,10 @@ export function Header({
             <button
               type="button"
               className="rail-drawer-trigger"
-              onClick={onOpenDirectory}
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenDirectory();
+              }}
               aria-label="打开分类目录"
               title="分类目录"
             >
