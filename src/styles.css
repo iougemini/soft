@@ -68,6 +68,169 @@
   --shadow-sm: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
 }
 
+/* TiboSay 暖纸手账：暖奶油纸底、橘红印记和软圆角卡片。 */
+html[data-style="tibosay"] {
+  color-scheme: light;
+  --bg: #fff6e5;
+  --bg-2: #f7ebd4;
+  --surface: #fffdf7;
+  --surface-hover: #fff8eb;
+  --header-bg: rgba(255, 246, 229, .96);
+  --ink: #26201a;
+  --ink-2: #51473b;
+  --muted: #685c4c;
+  --faint: #776a58;
+  --line: rgba(79, 56, 29, .2);
+  --line-strong: #604f3e;
+  --seal: #d9471c;
+  --seal-deep: #a83413;
+  --seal-ink: #fffdf7;
+  --seal-soft: rgba(255, 92, 43, .13);
+  --gold: #ffd84d;
+  --gold-deep: #684b00;
+  --gold-soft: rgba(255, 216, 77, .24);
+  --jade: #47783a;
+  --jade-soft: rgba(185, 230, 166, .42);
+  --purple: #78556f;
+  --purple-soft: rgba(255, 185, 204, .35);
+  --plate: #f7ebd4;
+  --danger: #a83413;
+  --ok: #386b38;
+  --shadow: 2px 3px 0 rgba(66, 48, 31, .42), 0 8px 20px rgba(68, 49, 24, .08);
+  --shadow-sm: 1px 2px 0 rgba(66, 48, 31, .54);
+  --radius: 14px;
+  --ease: cubic-bezier(.2, .75, .25, 1);
+  accent-color: #d9471c;
+}
+
+html[data-style="tibosay"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17130f;
+  --bg-2: #201a14;
+  --surface: #231e19;
+  --surface-hover: #2c251e;
+  --header-bg: rgba(23, 19, 15, .96);
+  --ink: #f3e9d8;
+  --ink-2: #cdbda6;
+  --muted: #b9ad9b;
+  --faint: #a69987;
+  --line: rgba(238, 217, 188, .17);
+  --line-strong: #796550;
+  --seal: #ff754e;
+  --seal-deep: #ff956f;
+  --seal-ink: #211710;
+  --seal-soft: rgba(255, 110, 64, .16);
+  --gold: #d9a738;
+  --gold-deep: #f0cf7c;
+  --gold-soft: rgba(217, 167, 56, .18);
+  --jade: #8fc47b;
+  --jade-soft: rgba(110, 181, 120, .18);
+  --purple: #d6a9c8;
+  --purple-soft: rgba(199, 123, 147, .18);
+  --plate: #2c251e;
+  --danger: #ff956f;
+  --ok: #9acb93;
+  --shadow: 2px 3px 0 rgba(8, 6, 4, .72), 0 8px 20px rgba(0, 0, 0, .22);
+  --shadow-sm: 1px 2px 0 rgba(8, 6, 4, .72);
+}
+
+html[data-style="tibosay"] .site-header { backdrop-filter: none; }
+html[data-style="tibosay"] .site-header,
+html[data-style="tibosay"] .catalog-rail { border-color: var(--line); }
+html[data-style="tibosay"] .soft-card,
+html[data-style="tibosay"] .topic-card,
+html[data-style="tibosay"] .panel,
+html[data-style="tibosay"] .admin-top,
+html[data-style="tibosay"] .hairline-cell,
+html[data-style="tibosay"] .state-box,
+html[data-style="tibosay"] .modal-card {
+  border-radius: var(--radius);
+  box-shadow: 0 2px 0 rgba(68, 49, 24, .08), 0 4px 10px rgba(68, 49, 24, .05);
+}
+html[data-style="tibosay"][data-theme="dark"] .soft-card,
+html[data-style="tibosay"][data-theme="dark"] .topic-card,
+html[data-style="tibosay"][data-theme="dark"] .panel,
+html[data-style="tibosay"][data-theme="dark"] .admin-top,
+html[data-style="tibosay"][data-theme="dark"] .hairline-cell,
+html[data-style="tibosay"][data-theme="dark"] .state-box,
+html[data-style="tibosay"][data-theme="dark"] .modal-card {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .22), 0 4px 10px rgba(0, 0, 0, .15);
+}
+html[data-style="tibosay"] .soft-card:hover,
+html[data-style="tibosay"] .topic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+html[data-style="tibosay"] .btn,
+html[data-style="tibosay"] .rail-item,
+html[data-style="tibosay"] .rail-collapse-btn,
+html[data-style="tibosay"] .rail-drawer-trigger,
+html[data-style="tibosay"] .theme-btn,
+html[data-style="tibosay"] .theme-style-btn,
+html[data-style="tibosay"] .menu-btn,
+html[data-style="tibosay"] .search-trigger,
+html[data-style="tibosay"] .pick-btn,
+html[data-style="tibosay"] .chip,
+html[data-style="tibosay"] .fs-select-btn,
+html[data-style="tibosay"] .catalog-search input,
+html[data-style="tibosay"] .manual-search,
+html[data-style="tibosay"] .keycap,
+html[data-style="tibosay"] .icon-plate,
+html[data-style="tibosay"] .source-badge,
+html[data-style="tibosay"] .topic-count,
+html[data-style="tibosay"] .meta-tag,
+html[data-style="tibosay"] .back-to-top,
+html[data-style="tibosay"] .toast,
+html[data-style="tibosay"] .footer-theme-btn,
+html[data-style="tibosay"] .text-btn,
+html[data-style="tibosay"] .field input,
+html[data-style="tibosay"] .field select,
+html[data-style="tibosay"] .field textarea {
+  border-radius: 999px;
+}
+html[data-style="tibosay"] .btn,
+html[data-style="tibosay"] .search-trigger,
+html[data-style="tibosay"] .theme-btn,
+html[data-style="tibosay"] .theme-style-btn {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+html[data-style="tibosay"] .btn:active,
+html[data-style="tibosay"] .theme-btn:active,
+html[data-style="tibosay"] .theme-style-btn:active { transform: translate(1px, 2px); box-shadow: none; }
+html[data-style="tibosay"] .btn-primary { background: var(--gold); border-color: var(--line-strong); color: #26201a; }
+html[data-style="tibosay"] .btn-primary:hover:not(:disabled) { background: #ffe070; border-color: var(--line-strong); color: #26201a; }
+html[data-style="tibosay"][data-theme="dark"] .btn-primary { color: #211710; }
+html[data-style="tibosay"] .chip.is-active,
+html[data-style="tibosay"] .topic-card.is-active { background: #ffd84d; border-color: var(--line-strong); color: #26201a; }
+html[data-style="tibosay"] .chip.is-active .category-icon { color: #26201a; }
+html[data-style="tibosay"] .topic-card.is-active .topic-count { color: #26201a; }
+html[data-style="tibosay"] .hero-art figcaption,
+html[data-style="tibosay"] .cell-index { color: var(--seal-deep); }
+html[data-style="tibosay"][data-theme="dark"] .hero-art figcaption,
+html[data-style="tibosay"][data-theme="dark"] .cell-index { color: var(--gold-deep); }
+html[data-style="tibosay"] .principles-band,
+html[data-style="tibosay"] .hairline-grid { border-color: var(--line); }
+
+html[data-style="tibosay"] .theme-style-btn {
+  background: #ffd84d;
+  color: #26201a;
+  border-color: #604f3e;
+}
+html[data-style="tibosay"] .theme-style-btn.is-tibosay { background: #ffb9cc; }
+@media (max-width: 380px) { .header-brand-group .brand-text { display: none; } .header-brand-group { flex-shrink: 0; } }
+.theme-style-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius); white-space: nowrap; font-size: 13px; flex-shrink: 0; }
+html[data-style="tibosay"] { --serif: "Baloo 2", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+html[data-style="tibosay"] .topic-card.is-active :is(.topic-name, .topic-desc, .topic-count, .topic-serial) { color: #26201a; }
+html[data-style="tibosay"] .field textarea { border-radius: 14px; }
+@media (max-width: 480px) { .theme-style-label { display: none; } .theme-style-btn { width: 44px; padding: 0; } .header-tools { gap: 4px; } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="tibosay"] *, html[data-style="tibosay"] *::before, html[data-style="tibosay"] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
 *,
 *::before,
 *::after {
