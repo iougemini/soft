@@ -30,7 +30,7 @@ export function Header({
   extra?: ReactNode;
 }) {
   const { path } = useRouter();
-  const { choice, cycleTheme } = useTheme();
+  const { choice, style, cycleTheme, cycleStyle } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -140,10 +140,21 @@ export function Header({
             type="button"
             className="theme-btn"
             onClick={cycleTheme}
-            aria-label={themeTitle}
+            aria-label={`明暗模式：${THEME_LABELS[choice]}（点击切换）`}
             title={themeTitle}
           >
             <ThemeGlyph choice={choice} />
+          </button>
+          <button
+            type="button"
+            className={`theme-style-btn${style === "tibosay" ? " is-tibosay" : ""}`}
+            onClick={cycleStyle}
+            aria-label={`界面风格：${style === "tibosay" ? "暖纸手账 TiboSay" : "宣纸编辑部"}（点击切换）`}
+            aria-pressed={style === "tibosay"}
+            title={`界面风格：${style === "tibosay" ? "暖纸手账 TiboSay" : "宣纸编辑部"}；点击切换`}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M5 3h14v18H5zM8 3v18M11 8h5M11 12h5" /></svg>
+            <span className="theme-style-label">主题</span>
           </button>
           <button
             type="button"

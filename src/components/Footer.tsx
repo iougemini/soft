@@ -18,7 +18,7 @@ export function Footer({
   onClearSaved?: () => void;
   onViewSaved?: () => void;
 }) {
-  const { choice, cycleTheme } = useTheme();
+  const { choice, style, cycleTheme, cycleStyle } = useTheme();
   const year = new Date().getFullYear();
 
   return (
@@ -102,6 +102,16 @@ export function Footer({
           >
             <ThemeGlyph choice={choice} />
             <span>{THEME_LABELS[choice]}</span>
+          </button>
+          <button
+            type="button"
+            className={`footer-theme-btn${style === "tibosay" ? " is-tibosay" : ""}`}
+            onClick={cycleStyle}
+            aria-label={`切换界面风格，当前：${style === "tibosay" ? "暖纸手账 TiboSay" : "宣纸编辑部"}`}
+            aria-pressed={style === "tibosay"}
+          >
+            <span aria-hidden="true">✎</span>
+            <span>{style === "tibosay" ? "暖纸手账 TiboSay" : "宣纸编辑部"}</span>
           </button>
         </div>
       </div>
