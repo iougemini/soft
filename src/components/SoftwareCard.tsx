@@ -70,6 +70,7 @@ export const SoftwareCard = memo(function SoftwareCard({
       </div>
 
       <p className="soft-card-desc">{item.description}</p>
+      {item.tags?.length ? <p className="software-tags">{item.tags.join(" · ")}</p> : null}
 
       <div className="soft-card-foot">
         <div className="soft-card-meta">

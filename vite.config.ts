@@ -6,10 +6,11 @@ import { defineConfig, type Connect, type Plugin, type PreviewServer, type ViteD
 import { handleApi, type CatalogStore } from "./server/handle";
 import { toPublicCatalog } from "./shared/catalog";
 import { getSeedCatalog } from "./shared/seed";
+import limits from "./shared/seed-limits.json";
 
 const seed = getSeedCatalog();
-if (seed.software.length < 40 || seed.software.length > 80) {
-  throw new Error(`种子软件数量应为 40–80，当前 ${seed.software.length}`);
+if (seed.software.length < limits.minSoftware || seed.software.length > limits.maxSoftware) {
+  throw new Error(`种子软件数量应为 ${limits.minSoftware}–${limits.maxSoftware}，当前 ${seed.software.length}`);
 }
 
 function loadDevPassword(): string | undefined {

@@ -10,8 +10,9 @@ if (!Array.isArray(data.categories) || !Array.isArray(data.software)) {
 const categories = data.categories ?? [];
 const software = data.software ?? [];
 if (categories.length < 1) errors.push("至少要有一个分类");
-if (software.length < 40 || software.length > 80) {
-  errors.push(`软件数量应为 40–80，当前 ${software.length}`);
+const { minSoftware, maxSoftware } = JSON.parse(readFileSync(new URL("../shared/seed-limits.json", import.meta.url), "utf8"));
+if (software.length < minSoftware || software.length > maxSoftware) {
+  errors.push(`软件数量应为 ${minSoftware}–${maxSoftware}，当前 ${software.length}`);
 }
 
 const categoryIds = new Set();
