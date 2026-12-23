@@ -19,9 +19,9 @@ const STYLE_STORAGE_KEY = "soft-style";
 
 function readStyle(): ThemeStyle {
   try {
-    return localStorage.getItem(STYLE_STORAGE_KEY) === "tibosay" ? "tibosay" : "editorial";
+    return localStorage.getItem(STYLE_STORAGE_KEY) === "editorial" ? "editorial" : "tibosay";
   } catch {
-    return "editorial";
+    return "tibosay";
   }
 }
 
