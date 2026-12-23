@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-style="tibosay">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,7 @@
       name="description"
       content="为新装的 Windows 准备一套常用软件。按分类浏览，链接尽量指向官方页面。"
     />
-    <meta name="theme-color" content="#F5EEE0" />
+    <meta name="theme-color" content="#fff6e5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
       (function () {
@@ -17,7 +17,7 @@
           if (choice !== "light" && choice !== "dark" && choice !== "system") {
             choice = "system";
           }
-          var style = localStorage.getItem("soft-style") === "tibosay" ? "tibosay" : "editorial";
+          var style = localStorage.getItem("soft-style") === "editorial" ? "editorial" : "tibosay";
           var resolved =
             choice === "system"
               ? matchMedia("(prefers-color-scheme: dark)").matches

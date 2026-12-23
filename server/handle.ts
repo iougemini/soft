@@ -1,4 +1,4 @@
-import { getSeedCatalog } from "../shared/seed";
+import { getSeedCatalog, upgradeLegacyCatalog } from "../shared/seed";
 import {
   toPublicCatalog,
   validateCatalog,
@@ -202,7 +202,11 @@ async function loadCatalog(store: CatalogStore): Promise<LoadedCatalog> {
         warning: "存储中的数据无法解析，当前展示种子数据。保存将覆盖存储。",
       };
     }
-    return { catalog: result.catalog, storage: store.backend, persistent: true };
+    const catalog = upgradeLegacyCatalog(result.catalog);
+    return {
+      catalog, storage: store.backend, persistent: true,
+      ...(catalog !== result.catalog ? { warning: "已合并新版软件目录，尚未写入存储。确认后保存任一条目即可持久化。" } : {}),
+    };
   } catch (error) {
     console.error(
       JSON.stringify({
