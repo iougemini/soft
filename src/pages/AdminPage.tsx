@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   slugify,
+  RECOMMENDATIONS,
+  TAGS,
   type Catalog,
   type Category,
   type Software,
@@ -23,6 +25,8 @@ type CategoryDraft = {
 };
 
 type SoftwareDraft = {
+  tags: string[];
+  recommendation: Software["recommendation"];
   creating: boolean;
   id: string;
   name: string;
@@ -187,6 +191,8 @@ export function AdminPage() {
       icon: softwareDraft.icon.trim(),
       downloadUrl: softwareDraft.downloadUrl.trim(),
       homepage: softwareDraft.homepage.trim(),
+      tags: softwareDraft.tags,
+      recommendation: softwareDraft.recommendation,
       sort,
       enabled: softwareDraft.enabled,
     };
@@ -319,7 +325,7 @@ export function AdminPage() {
       .toSorted((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, "zh-CN"))
       .filter((item) => {
         if (!keyword) return true;
-        return `${item.name} ${item.slug} ${item.description}`.toLowerCase().includes(keyword);
+        return [item.name, item.slug, item.description, item.recommendation, ...(item.tags ?? [])].join(" ").toLowerCase().includes(keyword);
       });
   }, [catalog, filter]);
 
@@ -504,6 +510,8 @@ export function AdminPage() {
                         icon: "",
                         downloadUrl: "",
                         homepage: "",
+                        tags: [],
+                        recommendation: undefined,
                         sort: String(nextSort(catalog.software.map((item) => item.sort))),
                         enabled: true,
                       })
@@ -528,6 +536,7 @@ export function AdminPage() {
                           <strong>{item.name}</strong>
                           <p>
                             {categoryName} · {item.slug} · 排序 {item.sort}
+                            {[item.recommendation, ...(item.tags ?? [])].filter(Boolean).map(value => ` · ${value}`)}
                           </p>
                         </div>
                       </div>
@@ -549,6 +558,8 @@ export function AdminPage() {
                               icon: item.icon,
                               downloadUrl: item.downloadUrl,
                               homepage: item.homepage,
+                              tags: item.tags ?? [],
+                              recommendation: item.recommendation,
                               sort: String(item.sort),
                               enabled: item.enabled,
                             })
@@ -673,6 +684,26 @@ export function AdminPage() {
                     {category.name}
                   </option>
                 ))}
+              </select>
+            </label>
+            <fieldset className="admin-tags">
+              <legend>软件标签</legend>
+              {TAGS.map(tag => (
+                <label className="check" key={tag}>
+                  <input type="checkbox" checked={softwareDraft.tags.includes(tag)}
+                    onChange={event => setSoftwareDraft({ ...softwareDraft, tags: event.target.checked
+                      ? [...softwareDraft.tags, tag] : softwareDraft.tags.filter(value => value !== tag) })} />
+                  {tag}
+                </label>
+              ))}
+            </fieldset>
+            <label>
+              首页推荐
+              <select value={softwareDraft.recommendation ?? ""} onChange={event => setSoftwareDraft({
+                ...softwareDraft, recommendation: RECOMMENDATIONS.find(value => value === event.target.value),
+              })}>
+                <option value="">不推荐</option>
+                {RECOMMENDATIONS.map(value => <option key={value}>{value}</option>)}
               </select>
             </label>
             <label>

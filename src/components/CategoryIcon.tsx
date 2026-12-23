@@ -1,4 +1,8 @@
 const paths: Record<string, string> = {
+  ai: "M12 3v4M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2M8 11v2m8-2v2m-6 3h4",
+  cloud: "M7 18a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8h-1M12 21V11m-4 4 4-4 4 4",
+  design: "M3 21 6 10l10-5 3 3-5 10zM3 21l7-7m0-2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3M15 4l2-2 5 5-2 2z",
+  games: "M7 6h10q3 0 4 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 4-6M6 11h4m-2-2v4m7-1h.2m2-2h.2",
   all: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   picks: "M6 4h12v17l-6-4-6 4z M9 10l2 2 4-4",
   system: "M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",

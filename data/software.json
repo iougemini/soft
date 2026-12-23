@@ -28,8 +28,24 @@
       "id": "media",
       "name": "影音娱乐",
       "slug": "media",
-      "description": "本地播放、视频和音乐",
+      "description": "影音播放、录屏直播与音视频剪辑",
       "sort": 40,
+      "enabled": true
+    },
+    {
+      "id": "design",
+      "name": "图像与设计",
+      "slug": "design",
+      "description": "照片处理、数字绘画与矢量制图",
+      "sort": 45,
+      "enabled": true
+    },
+    {
+      "id": "games",
+      "name": "游戏与娱乐平台",
+      "slug": "games",
+      "description": "发现、安装和管理电脑游戏",
+      "sort": 47,
       "enabled": true
     },
     {
@@ -44,8 +60,16 @@
       "id": "office",
       "name": "办公效率",
       "slug": "office",
-      "description": "文档、笔记和 PDF",
+      "description": "文档、笔记、PDF 和邮件",
       "sort": 60,
+      "enabled": true
+    },
+    {
+      "id": "ai",
+      "name": "AI 与智能助手",
+      "slug": "ai",
+      "description": "对话助手与本地大模型运行工具",
+      "sort": 65,
       "enabled": true
     },
     {
@@ -60,15 +84,23 @@
       "id": "archive",
       "name": "压缩与下载",
       "slug": "archive",
-      "description": "解压，以及把文件拉到本地",
+      "description": "文件压缩、解压与下载管理",
       "sort": 80,
+      "enabled": true
+    },
+    {
+      "id": "cloud",
+      "name": "网盘与文件同步",
+      "slug": "cloud",
+      "description": "云端备份、文件共享与多设备同步",
+      "sort": 85,
       "enabled": true
     },
     {
       "id": "tools",
       "name": "实用工具",
       "slug": "tools",
-      "description": "搜索、截图、传文件和装机小工具",
+      "description": "搜索、截图、文件传输与装机工具",
       "sort": 90,
       "enabled": true
     },
@@ -116,7 +148,11 @@
       "downloadUrl": "https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist",
       "homepage": "https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist",
       "sort": 30,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "装机必备"
+      ]
     },
     {
       "id": "dotnet",
@@ -128,7 +164,10 @@
       "downloadUrl": "https://dotnet.microsoft.com/zh-cn/download/dotnet",
       "homepage": "https://dotnet.microsoft.com/zh-cn/",
       "sort": 40,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
     },
     {
       "id": "directx",
@@ -140,7 +179,10 @@
       "downloadUrl": "https://www.microsoft.com/zh-cn/download/details.aspx?id=35",
       "homepage": "https://www.microsoft.com/zh-cn/download/details.aspx?id=35",
       "sort": 50,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
     },
     {
       "id": "winget",
@@ -152,7 +194,11 @@
       "downloadUrl": "https://github.com/microsoft/winget-cli/releases/latest",
       "homepage": "https://learn.microsoft.com/zh-cn/windows/package-manager/winget/",
       "sort": 60,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "huorong",
@@ -212,7 +258,11 @@
       "downloadUrl": "https://www.bleachbit.org/download",
       "homepage": "https://www.bleachbit.org/",
       "sort": 50,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "adwcleaner",
@@ -236,7 +286,12 @@
       "downloadUrl": "https://www.google.com/chrome/",
       "homepage": "https://www.google.com/chrome/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "装机必备"
+      ],
+      "recommendation": "热门推荐"
     },
     {
       "id": "edge",
@@ -248,7 +303,11 @@
       "downloadUrl": "https://www.microsoft.com/zh-cn/edge/download",
       "homepage": "https://www.microsoft.com/zh-cn/edge",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "装机必备"
+      ]
     },
     {
       "id": "firefox",
@@ -260,7 +319,12 @@
       "downloadUrl": "https://www.firefox.com/zh-CN/",
       "homepage": "https://www.firefox.com/zh-CN/",
       "sort": 30,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "装机必备"
+      ]
     },
     {
       "id": "ublock-origin",
@@ -272,7 +336,11 @@
       "downloadUrl": "https://github.com/gorhill/uBlock/releases/latest",
       "homepage": "https://ublockorigin.com/",
       "sort": 40,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "tampermonkey",
@@ -296,7 +364,14 @@
       "downloadUrl": "https://www.videolan.org/vlc/download-windows.html",
       "homepage": "https://www.videolan.org/vlc/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "便携版",
+        "装机必备"
+      ],
+      "recommendation": "热门推荐"
     },
     {
       "id": "potplayer",
@@ -308,7 +383,10 @@
       "downloadUrl": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup64.exe",
       "homepage": "https://potplayer.tv/",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
     },
     {
       "id": "bilibili",
@@ -404,7 +482,12 @@
       "downloadUrl": "https://pc.weixin.qq.com/",
       "homepage": "https://weixin.qq.com/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "装机必备"
+      ],
+      "recommendation": "热门推荐"
     },
     {
       "id": "qq",
@@ -416,7 +499,10 @@
       "downloadUrl": "https://im.qq.com/pcqq/index.shtml",
       "homepage": "https://im.qq.com/",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
     },
     {
       "id": "wecom",
@@ -452,7 +538,11 @@
       "downloadUrl": "https://desktop.telegram.org/",
       "homepage": "https://desktop.telegram.org/",
       "sort": 50,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "tencent-meeting",
@@ -488,7 +578,10 @@
       "downloadUrl": "https://z.weixin.qq.com/",
       "homepage": "https://z.weixin.qq.com/",
       "sort": 80,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
     },
     {
       "id": "sogou-ime",
@@ -524,7 +617,11 @@
       "downloadUrl": "https://rime.im/download/",
       "homepage": "https://rime.im/",
       "sort": 110,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "wps",
@@ -536,7 +633,10 @@
       "downloadUrl": "https://www.wps.cn/",
       "homepage": "https://www.wps.cn/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "装机必备"
+      ]
     },
     {
       "id": "microsoft-365",
@@ -548,7 +648,10 @@
       "downloadUrl": "https://www.microsoft.com/zh-cn/microsoft-365",
       "homepage": "https://www.microsoft.com/zh-cn/microsoft-365",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "付费"
+      ]
     },
     {
       "id": "obsidian",
@@ -572,7 +675,10 @@
       "downloadUrl": "https://typora.io/",
       "homepage": "https://typora.io/",
       "sort": 40,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "付费"
+      ]
     },
     {
       "id": "acrobat",
@@ -608,7 +714,10 @@
       "downloadUrl": "https://code.visualstudio.com/Download",
       "homepage": "https://code.visualstudio.com/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
     },
     {
       "id": "git",
@@ -620,7 +729,11 @@
       "downloadUrl": "https://git-scm.com/download/win",
       "homepage": "https://git-scm.com/",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "github-desktop",
@@ -632,7 +745,11 @@
       "downloadUrl": "https://desktop.github.com/",
       "homepage": "https://desktop.github.com/",
       "sort": 30,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "windows-terminal",
@@ -644,7 +761,11 @@
       "downloadUrl": "https://apps.microsoft.com/detail/9n0dx20hk701",
       "homepage": "https://github.com/microsoft/terminal",
       "sort": 40,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "nodejs",
@@ -656,7 +777,11 @@
       "downloadUrl": "https://nodejs.org/zh-cn/download",
       "homepage": "https://nodejs.org/zh-cn",
       "sort": 50,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "python",
@@ -668,7 +793,11 @@
       "downloadUrl": "https://www.python.org/downloads/windows/",
       "homepage": "https://www.python.org/",
       "sort": 60,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "docker-desktop",
@@ -692,7 +821,11 @@
       "downloadUrl": "https://github.com/PowerShell/PowerShell/releases/latest",
       "homepage": "https://github.com/PowerShell/PowerShell",
       "sort": 80,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "7zip",
@@ -704,7 +837,13 @@
       "downloadUrl": "https://www.7-zip.org/download.html",
       "homepage": "https://www.7-zip.org/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "装机必备"
+      ],
+      "recommendation": "热门推荐"
     },
     {
       "id": "nanazip",
@@ -716,7 +855,11 @@
       "downloadUrl": "https://github.com/M2Team/NanaZip/releases/latest",
       "homepage": "https://github.com/M2Team/NanaZip",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "motrix",
@@ -728,7 +871,11 @@
       "downloadUrl": "https://motrix.app/zh/",
       "homepage": "https://motrix.app/",
       "sort": 30,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "qbittorrent",
@@ -740,7 +887,11 @@
       "downloadUrl": "https://www.qbittorrent.org/download",
       "homepage": "https://www.qbittorrent.org/",
       "sort": 40,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "xunlei",
@@ -764,7 +915,13 @@
       "downloadUrl": "https://www.voidtools.com/zh-cn/downloads/",
       "homepage": "https://www.voidtools.com/zh-cn/",
       "sort": 10,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "便携版",
+        "装机必备"
+      ],
+      "recommendation": "编辑精选"
     },
     {
       "id": "powertoys",
@@ -776,7 +933,12 @@
       "downloadUrl": "https://github.com/microsoft/PowerToys/releases/latest",
       "homepage": "https://learn.microsoft.com/zh-cn/windows/powertoys/",
       "sort": 20,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ],
+      "recommendation": "编辑精选"
     },
     {
       "id": "snipaste",
@@ -800,7 +962,12 @@
       "downloadUrl": "https://localsend.org/download",
       "homepage": "https://localsend.org/",
       "sort": 40,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ],
+      "recommendation": "编辑精选"
     },
     {
       "id": "sharex",
@@ -812,7 +979,11 @@
       "downloadUrl": "https://getsharex.com/",
       "homepage": "https://getsharex.com/",
       "sort": 50,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "notepad-plus-plus",
@@ -824,7 +995,12 @@
       "downloadUrl": "https://notepad-plus-plus.org/downloads/",
       "homepage": "https://notepad-plus-plus.org/",
       "sort": 60,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "便携版"
+      ]
     },
     {
       "id": "traffic-monitor",
@@ -836,7 +1012,11 @@
       "downloadUrl": "https://github.com/zhongyang219/TrafficMonitor/releases/latest",
       "homepage": "https://github.com/zhongyang219/TrafficMonitor",
       "sort": 70,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "quicklook",
@@ -848,7 +1028,11 @@
       "downloadUrl": "https://github.com/QL-Win/QuickLook/releases/latest",
       "homepage": "https://github.com/QL-Win/QuickLook",
       "sort": 80,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "rufus",
@@ -860,7 +1044,12 @@
       "downloadUrl": "https://rufus.ie/zh/",
       "homepage": "https://rufus.ie/",
       "sort": 90,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "便携版"
+      ]
     },
     {
       "id": "ventoy",
@@ -872,7 +1061,11 @@
       "downloadUrl": "https://www.ventoy.net/cn/download.html",
       "homepage": "https://www.ventoy.net/cn/index.html",
       "sort": 100,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "crystaldiskinfo",
@@ -884,7 +1077,12 @@
       "downloadUrl": "https://crystalmark.info/en/software/crystaldiskinfo/",
       "homepage": "https://crystalmark.info/en/software/crystaldiskinfo/",
       "sort": 110,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "便携版"
+      ]
     },
     {
       "id": "rustdesk",
@@ -896,7 +1094,11 @@
       "downloadUrl": "https://rustdesk.com/",
       "homepage": "https://rustdesk.com/",
       "sort": 120,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "todesk",
@@ -944,7 +1146,11 @@
       "downloadUrl": "https://github.com/marticliment/UniGetUI/releases/latest",
       "homepage": "https://www.marticliment.com/unigetui/",
       "sort": 30,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "microsoft-store",
@@ -968,7 +1174,13 @@
       "downloadUrl": "https://www.sumatrapdfreader.org/download-free-pdf-viewer.html",
       "homepage": "https://www.sumatrapdfreader.org/",
       "sort": 60,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源",
+        "便携版"
+      ],
+      "recommendation": "编辑精选"
     },
     {
       "id": "obs-studio",
@@ -980,7 +1192,11 @@
       "downloadUrl": "https://obsproject.com/zh-cn/download",
       "homepage": "https://obsproject.com/zh-cn/",
       "sort": 100,
-      "enabled": true
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     },
     {
       "id": "hwinfo",
@@ -993,7 +1209,285 @@
       "homepage": "https://www.hwinfo.com/",
       "sort": 140,
       "enabled": true
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "slug": "handbrake",
+      "description": "HandBrake 官方视频转码工具，支持将常见视频转换为 MP4 或 MKV，并调整编码、字幕与音轨。转换前请核对画质、文件大小和版权要求。",
+      "categoryId": "media",
+      "icon": "https://handbrake.fr/favicon.ico",
+      "downloadUrl": "https://handbrake.fr/downloads.php",
+      "homepage": "https://handbrake.fr/",
+      "sort": 110,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "slug": "gimp",
+      "description": "免费开源的图像编辑器，适合照片修整、图层合成与常见图片格式转换。可通过插件扩展功能，下载时请从项目官网进入 Windows 安装包页面。",
+      "categoryId": "design",
+      "icon": "https://www.gimp.org/images/wilber32.png",
+      "downloadUrl": "https://www.gimp.org/downloads/",
+      "homepage": "https://www.gimp.org/",
+      "sort": 10,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "slug": "inkscape",
+      "description": "免费开源的矢量绘图软件，适合制作图标、插画、流程图和 SVG 文件。提供 Windows 版本，安装包与发布说明可在官网查看。",
+      "categoryId": "design",
+      "icon": "https://inkscape.org/favicon.ico",
+      "downloadUrl": "https://inkscape.org/release/",
+      "homepage": "https://inkscape.org/",
+      "sort": 30,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "slug": "audacity",
+      "description": "免费开源的多轨音频编辑器，可录制、剪辑和处理音频，也可用于简单播客制作。安装前请确认所需功能与插件版本，并从官网获取 Windows 版本。",
+      "categoryId": "media",
+      "icon": "https://www.audacityteam.org/favicon.ico",
+      "downloadUrl": "https://www.audacityteam.org/download/windows/",
+      "homepage": "https://www.audacityteam.org/",
+      "sort": 140,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "slug": "libreoffice",
+      "description": "免费开源办公套件，包含文字处理、电子表格和演示文稿应用，可处理多种常见办公格式。请按系统架构选择官方安装包，并留意文档复杂格式的兼容差异。",
+      "categoryId": "office",
+      "icon": "https://www.libreoffice.org/favicon.ico",
+      "downloadUrl": "https://www.libreoffice.org/download/",
+      "homepage": "https://www.libreoffice.org/",
+      "sort": 70,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "slug": "thunderbird",
+      "description": "Mozilla 开源邮件与日历客户端，可集中管理支持标准邮件协议的账户，并通过扩展增加功能。邮件服务端设置和账户能力以各服务商要求为准。",
+      "categoryId": "office",
+      "icon": "https://www.thunderbird.net/favicon.ico",
+      "downloadUrl": "https://www.thunderbird.net/zh-CN/",
+      "homepage": "https://www.thunderbird.net/zh-CN/",
+      "sort": 80,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "windirstat",
+      "name": "WinDirStat",
+      "slug": "windirstat",
+      "description": "开源磁盘空间分析工具，以目录树和可视化方块展示文件占用，帮助定位大文件与空间使用来源。删除前请确认文件用途，避免移除系统或应用依赖文件。",
+      "categoryId": "tools",
+      "icon": "https://windirstat.net/favicon.ico",
+      "downloadUrl": "https://windirstat.net/download.html",
+      "homepage": "https://windirstat.net/",
+      "sort": 150,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "baidu-netdisk",
+      "name": "百度网盘",
+      "slug": "baidu-netdisk",
+      "description": "在电脑上收取分享文件、批量上传照片或下载网盘资料。网页打开大文件不方便时，可从客户端下载页选择 Windows 版。",
+      "categoryId": "cloud",
+      "icon": "https://nd-static.bdstatic.com/m-static/wp-brand/favicon.ico",
+      "downloadUrl": "https://pan.baidu.com/download",
+      "homepage": "https://pan.baidu.com/download",
+      "sort": 10,
+      "enabled": true
+    },
+    {
+      "id": "alipan",
+      "name": "阿里云盘",
+      "slug": "alipan",
+      "description": "在电脑和手机之间存取照片、视频和文档。换机后登录原账号，即可按文件夹把需要的资料下载到新电脑。",
+      "categoryId": "cloud",
+      "icon": "https://www.alipan.com/favicon.ico",
+      "downloadUrl": "https://www.alipan.com/download",
+      "homepage": "https://www.alipan.com/download",
+      "sort": 20,
+      "enabled": true
+    },
+    {
+      "id": "onedrive",
+      "name": "Microsoft OneDrive",
+      "slug": "onedrive",
+      "description": "在 Windows 文件资源管理器中同步云端文件。可按需下载，也可将常用文件设为始终保留在本机，方便离线使用。",
+      "categoryId": "cloud",
+      "icon": "https://www.microsoft.com/favicon.ico",
+      "downloadUrl": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
+      "homepage": "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/download",
+      "sort": 30,
+      "enabled": true
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "slug": "syncthing",
+      "description": "在自己的设备之间直接同步文件夹，无需先上传到网盘。双向同步会传播删除操作，重要资料还需单独备份。",
+      "categoryId": "cloud",
+      "icon": "https://syncthing.net/img/favicon.png",
+      "downloadUrl": "https://syncthing.net/downloads/",
+      "homepage": "https://syncthing.net/downloads/",
+      "sort": 40,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "fdm",
+      "name": "Free Download Manager",
+      "slug": "fdm",
+      "description": "FDM 可集中管理浏览器下载任务，设置带宽限制和下载计划。服务器支持断点续传时，网络中断后可接着下载大文件。",
+      "categoryId": "archive",
+      "icon": "https://www.freedownloadmanager.org/favicon.ico",
+      "downloadUrl": "https://www.freedownloadmanager.org/download.htm",
+      "homepage": "https://www.freedownloadmanager.org/download.htm",
+      "sort": 100,
+      "enabled": true,
+      "tags": [
+        "免费"
+      ]
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "slug": "krita",
+      "description": "免费开源的数字绘画软件，支持压感笔刷、图层和逐帧动画。适合配合数位板画插画、漫画或动画草稿。",
+      "categoryId": "design",
+      "icon": "https://krita.org/favicon.ico",
+      "downloadUrl": "https://krita.org/zh-cn/download/",
+      "homepage": "https://krita.org/zh-cn/download/",
+      "sort": 20,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "wegame",
+      "name": "腾讯 WeGame",
+      "slug": "wegame",
+      "description": "腾讯游戏平台，可在客户端安装、更新和启动平台支持的电脑游戏。重装系统后可先扫描已有游戏目录，减少重复下载。",
+      "categoryId": "games",
+      "icon": "https://www.wegame.com.cn/favicon.ico",
+      "downloadUrl": "https://www.wegame.com.cn/home/",
+      "homepage": "https://www.wegame.com.cn/home/",
+      "sort": 10,
+      "enabled": true
+    },
+    {
+      "id": "listary",
+      "name": "Listary",
+      "slug": "listary",
+      "description": "在资源管理器和打开、保存对话框里快速搜索文件，或跳到最近访问的目录。适合经常在多个项目文件夹之间切换的人。",
+      "categoryId": "tools",
+      "icon": "https://www.listary.com/images/favicon.png",
+      "downloadUrl": "https://www.listary.com/download",
+      "homepage": "https://www.listary.com/download",
+      "sort": 160,
+      "enabled": true
+    },
+    {
+      "id": "flow-launcher",
+      "name": "Flow Launcher",
+      "slug": "flow-launcher",
+      "description": "用快捷键呼出搜索框，输入几个字母就能启动程序、查找文件或搜索网页。还可通过插件添加计算和翻译等功能。",
+      "categoryId": "tools",
+      "icon": "https://www.flowlauncher.com/favicon.ico",
+      "downloadUrl": "https://www.flowlauncher.com/",
+      "homepage": "https://www.flowlauncher.com/",
+      "sort": 170,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
+    },
+    {
+      "id": "cherry-studio",
+      "name": "Cherry Studio",
+      "slug": "cherry-studio",
+      "description": "桌面 AI 客户端，可在同一窗口切换不同服务商的模型，也可连接本地模型。使用云端服务前请核对计费方式和数据发送范围。",
+      "categoryId": "ai",
+      "icon": "https://www.cherryai.com.cn/images/favicon.png",
+      "downloadUrl": "https://www.cherryai.com.cn/download",
+      "homepage": "https://www.cherryai.com.cn/download",
+      "sort": 10,
+      "enabled": true,
+      "tags": [
+        "开源"
+      ]
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "slug": "lm-studio",
+      "description": "通过图形界面下载和运行本地 AI 模型，可离线对话或为其他应用提供本地接口。选择模型时留意内存、显存和磁盘需求。",
+      "categoryId": "ai",
+      "icon": "https://lmstudio.ai/favicon.ico",
+      "downloadUrl": "https://lmstudio.ai/download",
+      "homepage": "https://lmstudio.ai/download",
+      "sort": 20,
+      "enabled": true
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "slug": "ollama",
+      "description": "用命令行下载、运行和切换本地 AI 模型，也可通过本机 API 接入开发工具。安装程序不包含所有模型，首次运行需另行下载。",
+      "categoryId": "ai",
+      "icon": "https://ollama.com/public/icon-32x32.png",
+      "downloadUrl": "https://ollama.com/download/windows",
+      "homepage": "https://ollama.com/download/windows",
+      "sort": 30,
+      "enabled": true,
+      "tags": [
+        "免费",
+        "开源"
+      ]
     }
   ],
-  "updatedAt": "2026-10-31T00:00:00.000Z"
+  "updatedAt": "2026-12-23T07:01:10.560Z"
 }

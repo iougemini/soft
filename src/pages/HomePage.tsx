@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { isDirectDownload, type PublicCatalog, type PublicCategory, type PublicSoftware } from "../../shared/catalog";
+import { isDirectDownload, RECOMMENDATIONS, TAGS, type PublicCatalog, type PublicCategory, type PublicSoftware } from "../../shared/catalog";
 import { Footer } from "../components/Footer";
 import { Header, type HeaderNavItem } from "../components/Header";
 import { Icon } from "../components/Icon";
@@ -30,6 +30,8 @@ export function HomePage() {
   const [error, setError] = useState("");
   const [query, setQuery] = useState(initial.get("q") ?? "");
   const [category, setCategory] = useState(initial.get("c") ?? "");
+  const [tag, setTag] = useState(() => TAGS.find(value => value === initial.get("tag")) ?? "");
+  const [collection, setCollection] = useState<string>(() => RECOMMENDATIONS.find(value => value === initial.get("rec")) ?? "");
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>(() =>
     SOURCE_OPTIONS.find(opt => opt.value === initial.get("source"))?.value ?? "all",
   );
@@ -104,6 +106,8 @@ export function HomePage() {
   useEffect(() => {
     const params = new URLSearchParams();
     if (category) params.set("c", category);
+    if (tag) params.set("tag", tag);
+    if (collection) params.set("rec", collection);
     if (query) params.set("q", query);
     if (pickFilter === "picked") params.set("list", "picked");
     if (sourceFilter !== "all") params.set("source", sourceFilter);
@@ -113,7 +117,7 @@ export function HomePage() {
     if (window.location.pathname === "/" && current !== next) {
       window.history.replaceState({}, "", next);
     }
-  }, [category, query, pickFilter, sourceFilter]);
+  }, [category, query, pickFilter, sourceFilter, tag, collection]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -175,10 +179,12 @@ export function HomePage() {
     setToast(writePicks([]) ? "已清空本地装机单" : "无法清除浏览器中的记录");
   }
 
-  function openList(scope: "all" | "picked", keyword = "") {
+  function openList(scope: "all" | "picked", keyword = "", slug = "") {
     setQuery(keyword);
+    setTag("");
+    setCollection("");
     setSourceFilter("all");
-    setCategory("");
+    setCategory(slug);
     setPickFilter(scope);
     scrollToId("catalog");
   }
@@ -192,14 +198,6 @@ export function HomePage() {
 
   function scrollToId(id: string) {
     document.getElementById(id)?.scrollIntoView({ block: "start" });
-  }
-
-  function selectCategoryAndScroll(slug: string) {
-    setQuery("");
-    setSourceFilter("all");
-    setPickFilter("all");
-    setCategory(slug);
-    scrollToId("catalog");
   }
 
   function openRandomSoftware() {
@@ -237,25 +235,27 @@ export function HomePage() {
     const keyword = query.trim().toLowerCase();
     const selected = catalog.categories.find((item) => item.slug === category);
     const categories = selected ? [selected] : catalog.categories;
-    const hasFilter = Boolean(keyword) || sourceFilter !== "all" || pickFilter === "picked";
+    const hasFilter = Boolean(keyword || tag || collection) || sourceFilter !== "all" || pickFilter === "picked";
 
     return categories
       .map((cat) => ({
         category: cat,
         software: catalog.software.filter((entry) => {
           if (entry.categoryId !== cat.id) return false;
+          if (tag && !entry.tags?.includes(tag)) return false;
+          if (collection && entry.recommendation !== collection) return false;
           if (pickFilter === "picked" && !pickSet.has(entry.id)) return false;
           if (sourceFilter !== "all" && classifySource(entry).kind !== sourceFilter) return false;
           return matchesKeyword(entry, cat, keyword);
         }),
       }))
       .filter((group) => (hasFilter ? group.software.length > 0 : true));
-  }, [catalog, query, category, sourceFilter, pickFilter, pickSet]);
+  }, [catalog, query, category, sourceFilter, pickFilter, pickSet, tag, collection]);
 
   const totalVisible = filteredGroups.reduce((sum, group) => sum + group.software.length, 0);
   const activeCategory = catalog?.categories.find((item) => item.slug === category);
   const hasAnyFilter =
-    Boolean(query.trim()) || Boolean(category) || sourceFilter !== "all" || pickFilter !== "all";
+    Boolean(query.trim() || tag || collection || category) || sourceFilter !== "all" || pickFilter !== "all";
 
   useEffect(() => {
     if (category || pickFilter === "picked") {
@@ -448,7 +448,24 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 场景分类导览（致敬 bu.fs.kg 大字浮水印卡片矩阵） */}
+        {catalog && <div className="container recommendations">
+          {RECOMMENDATIONS.map(title => {
+            const items = catalog.software.filter(item => item.recommendation === title);
+            if (!items.length) return null;
+            return (
+              <section className="recommendation-row" key={title} aria-label={title}>
+                <h2>{title}</h2>
+                <div className="recommendation-items">
+                  {items.map(item => <button type="button" key={item.id} onClick={() => inspect(item)} aria-haspopup="dialog">
+                    <span className="icon-plate tiny"><Icon src={item.icon} name={item.name} /></span>
+                    {item.name}
+                  </button>)}
+                </div>
+              </section>
+            );
+          })}
+        </div>}
+
         <section id="topics" className="section section-tinted" aria-labelledby="topics-heading">
           <div className="container">
             <div className="section-header">
@@ -472,7 +489,7 @@ export function HomePage() {
                     type="button"
                     className={active ? "topic-card is-active" : "topic-card"}
                     aria-pressed={active}
-                    onClick={() => selectCategoryAndScroll(active ? "" : cat.slug)}
+                    onClick={() => openList("all", "", active ? "" : cat.slug)}
                   >
                     <div className="topic-card-top">
                       <span className="topic-badge">
@@ -555,6 +572,10 @@ export function HomePage() {
                 </form>
 
                 <div className="toolbar-selects">
+                  <CustomSelect label="软件标签" value={tag} onChange={setTag}
+                    options={[{ value: "", label: "全部标签" }, ...TAGS.map(value => ({ value, label: value }))]} />
+                  <CustomSelect label="推荐栏目" value={collection} onChange={setCollection}
+                    options={[{ value: "", label: "不限推荐" }, ...RECOMMENDATIONS.map(value => ({ value, label: value }))]} />
                   <CustomSelect
                     label="来源类型"
                     value={sourceFilter}
@@ -569,7 +590,7 @@ export function HomePage() {
                         ? { ...opt, label: `我的装机单 (${validPickCount})` }
                         : opt,
                     )}
-                    onChange={openList}
+                    onChange={setPickFilter}
                   />
                 </div>
               </div>
@@ -607,12 +628,7 @@ export function HomePage() {
                     <button
                       type="button"
                       className="reset-filter-btn"
-                      onClick={() => {
-                        setQuery("");
-                        setCategory("");
-                        setSourceFilter("all");
-                        setPickFilter("all");
-                      }}
+                      onClick={() => openList("all")}
                     >
                       重置筛选
                     </button>
@@ -647,17 +663,12 @@ export function HomePage() {
                 <p className="state-desc">
                   {pickFilter === "picked" && validPickCount === 0
                     ? "浏览全部名录时点击软件卡片右上角的「+」按钮，即可将常用工具收入装机单。"
-                    : "可以尝试缩短关键词、切换分类，或重置当前的来源与清单筛选条件。"}
+                    : "试试缩短关键词、切换分类，或重置筛选条件。"}
                 </p>
                 <button
                   type="button"
                   className="btn btn-outline"
-                  onClick={() => {
-                    setQuery("");
-                    setCategory("");
-                    setSourceFilter("all");
-                    setPickFilter("all");
-                  }}
+                  onClick={() => openList("all")}
                 >
                   查看全部软件
                 </button>
@@ -868,7 +879,7 @@ function SoftwareDetailModal({
               <span className={`source-badge source-${source.kind}`}>{source.label}</span>
             </div>
             <h2 id="detail-modal-title">{item.name}</h2>
-            <p className="entry-slug">标识：{item.slug}</p>
+            <p className="software-tags">{[item.recommendation, ...(item.tags ?? [])].filter(Boolean).join(" · ")}</p>
           </div>
         </div>
 
@@ -935,7 +946,7 @@ function SoftwareDetailModal({
 function matchesKeyword(item: PublicSoftware, category: PublicCategory, keyword: string): boolean {
   if (!keyword) return true;
   const domain = `${extractDomain(item.homepage || "")} ${extractDomain(item.downloadUrl)}`;
-  return `${item.name} ${item.slug} ${item.description} ${category.name} ${domain}`
+  return [item.name, item.slug, item.description, category.name, domain, item.recommendation, ...(item.tags ?? [])].join(" ")
     .toLowerCase()
     .includes(keyword);
 }

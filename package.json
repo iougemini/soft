@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "check:links": "node scripts/check-links.mjs",
     "build": "node scripts/check-seed.mjs && tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.functions.json --noEmit && vite build",
     "preview": "vite preview",
     "pages:dev": "wrangler pages dev dist",

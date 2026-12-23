@@ -9,7 +9,12 @@ export type Category = {
   enabled: boolean;
 };
 
+export const TAGS = ["免费", "开源", "付费", "便携版", "装机必备"];
+export const RECOMMENDATIONS = ["编辑精选", "热门推荐"] as const;
+
 export type Software = {
+  tags?: string[];
+  recommendation?: typeof RECOMMENDATIONS[number];
   id: string;
   name: string;
   slug: string;
@@ -193,6 +198,13 @@ function readSoftware(input: unknown, index: number, errors: string[]): Software
   const icon = readIcon(input.icon, `${label} 的图标`, errors);
   const downloadUrl = readHttps(input.downloadUrl, `${label} 的下载地址`, errors);
   const homepage = readOptionalHttps(input.homepage, `${label} 的官网`, errors);
+  const tags = input.tags ?? [];
+  if (!Array.isArray(tags) || !tags.every(tag => TAGS.includes(tag)) || new Set(tags).size !== tags.length) {
+    errors.push(`${label} 的标签无效或重复`);
+    return null;
+  }
+  const recommendation = RECOMMENDATIONS.find(value => value === input.recommendation);
+  if (input.recommendation !== undefined && !recommendation) errors.push(`${label} 的推荐栏目无效`);
   const sort = readSort(input.sort, label, errors);
   const enabled = readBool(input.enabled, `${label} 的启用状态`, errors);
   if (
@@ -218,6 +230,8 @@ function readSoftware(input: unknown, index: number, errors: string[]): Software
     icon,
     downloadUrl,
     homepage,
+    ...(tags.length ? { tags } : {}),
+    ...(recommendation ? { recommendation } : {}),
     sort,
     enabled,
   };
