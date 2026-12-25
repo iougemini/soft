@@ -6,23 +6,13 @@
   // when upgrading Wrangler if a newer compatibility date is available.
   "compatibility_date": "2026-10-30",
   "compatibility_flags": ["nodejs_compat"],
-  "observability": {
-    "enabled": true,
-    "traces": {
-      "enabled": true
-    }
-  },
-  // Create the namespace first:
-  //   npx wrangler kv namespace create SOFTWARE_KV
-  // Then replace the placeholder id below. Reads fall back to data/software.json
-  // until that namespace contains a catalog. Writes require this binding.
+  // KV 绑定必须写在这里：Git 构建的 Functions 只认本文件的 kv_namespaces，
+  // 只在控制台绑定时，线上 /api/catalog 仍返回种子数据（2026-12-08 验证）。
+  // id 是真实存在的 SOFTWARE_KV 命名空间，不要改成占位 id，否则部署会失败。
   "kv_namespaces": [
-    {
-      "binding": "SOFTWARE_KV",
-      "id": "00000000000000000000000000000000"
-    }
-  ],
-  "secrets": {
-    "required": ["ADMIN_PASSWORD"]
-  }
+    { "binding": "SOFTWARE_KV", "id": "e99338f2d009430481818ce0c78e0e9a" }
+  ]
+  // 注意：不要把 observability / secrets 加回本文件。
+  // Pages 构建校验不接受 observability / secrets。
+  // ADMIN_PASSWORD 仍在 Cloudflare 控制台里设置（密钥不能进仓库）。
 }
